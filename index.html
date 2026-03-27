@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Moseal Agro – Fresh Food, Processed Your Way</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --gd:#1a5c2a; --gm:#2d7a3e; --gl:#4caf50;
+      --or:#e8720c; --ol:#f4900c;
+      --cream:#faf6ee; --td:#1a2712; --tm:#3a4a2e;
+      --bd:#d5e8c4; --wh:#ffffff;
+      --sh:0 4px 24px rgba(26,92,42,.12);
+      --nh:68px;
+      --r6:6px; --r10:10px; --r14:14px; --r20:20px;
+    }
+
+    html{scroll-behavior:smooth}
+    body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--td);overflow-x:hidden}
+
+    /* ══ NAV ══════════════════════════════════════ */
+    nav{
+      position:sticky;top:0;z-index:200;
+      background:var(--wh);border-bottom:2px solid var(--bd);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 48px;height:var(--nh);
+      box-shadow:0 2px 12px rgba(26,92,42,.08);
+    }
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+    .logo-icon{
+      width:46px;height:46px;background:var(--gd);border-radius:10px;
+      display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;
+      overflow:hidden;
+    }
+    .logo-icon img{width:100%;height:100%;object-fit:contain;padding:4px}
+    .logo-text{line-height:1.1}
+    .logo-text .ln{display:block;font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:var(--gd)}
+    .logo-text .ls{display:block;font-size:10px;font-weight:600;color:var(--or);letter-spacing:1.5px;text-transform:uppercase}
+    .nav-links{display:flex;gap:24px;list-style:none}
+    .nav-links a{
+      text-decoration:none;font-weight:700;font-size:14px;color:var(--td);
+      padding-bottom:3px;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap
+    }
+    .nav-links a.active,.nav-links a:hover{color:var(--gd);border-bottom-color:var(--gd)}
+    .nav-btns{display:flex;gap:10px;flex-shrink:0}
+
+    /* hamburger */
+    .hamburger{
+      display:none;flex-direction:column;gap:5px;cursor:pointer;
+      padding:6px;background:none;border:none;z-index:201
+    }
+    .hamburger span{display:block;width:24px;height:2.5px;background:var(--gd);border-radius:2px;transition:all .3s}
+    .hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+    /* mobile drawer */
+    .mobile-menu{
+      display:none;position:fixed;inset:0;top:var(--nh);
+      background:var(--wh);z-index:199;flex-direction:column;
+      padding:28px 24px;overflow-y:auto;
+      transform:translateX(100%);transition:transform .3s ease;
+    }
+    .mobile-menu.open{transform:translateX(0)}
+    .mobile-menu ul{list-style:none;display:flex;flex-direction:column;margin-bottom:24px}
+    .mobile-menu ul li a{
+      display:block;padding:14px 0;border-bottom:1px solid var(--bd);
+      text-decoration:none;font-weight:700;font-size:16px;color:var(--td);
+    }
+    .mobile-menu ul li a:hover,.mobile-menu ul li a.active{color:var(--gd)}
+    .mob-btns{display:flex;flex-direction:column;gap:12px}
+
+    /* ══ BUTTONS ══════════════════════════════════ */
+    .btn{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:10px 20px;border-radius:var(--r10);font-weight:700;
+      font-size:14px;cursor:pointer;border:2px solid transparent;
+      transition:all .2s;text-decoration:none;white-space:nowrap;
+    }
+    .btn-green{background:var(--gd);color:#fff}
+    .btn-green:hover{background:var(--gm)}
+    .btn-orange{background:var(--or);color:#fff}
+    .btn-orange:hover{background:var(--ol)}
+    .btn-outline-orange{background:transparent;color:var(--or);border-color:var(--or)}
+    .btn-outline-orange:hover{background:var(--or);color:#fff}
+    .btn-outline-green{background:transparent;color:var(--gd);border-color:var(--gd)}
+    .btn-outline-green:hover{background:var(--gd);color:#fff}
+    .btn-lg{padding:14px 28px;font-size:16px}
+
+    /* ══ HERO ═════════════════════════════════════ */
+    .hero{
+      min-height:560px;
+      background:linear-gradient(135deg,#e8f5e2 0%,#f9f4e8 60%,#fff8ee 100%);
+      display:flex;align-items:stretch;position:relative;overflow:hidden;
+    }
+    .hero-left{
+      flex:1;padding:52px 44px 52px 60px;
+      display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1;
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:#e8f5e2;border:1px solid var(--bd);
+      border-radius:50px;padding:6px 14px;font-size:12px;font-weight:700;
+      color:var(--gd);margin-bottom:16px;width:fit-content;
+    }
+    .hero-left h1{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(26px,3.8vw,46px);font-weight:800;
+      color:var(--gd);line-height:1.12;margin-bottom:12px;
+    }
+    .hero-sub{
+      font-size:15px;color:var(--tm);font-weight:600;
+      margin-bottom:28px;letter-spacing:.4px;line-height:1.6;max-width:460px;
+    }
+    .hero-sub .dot{margin:0 8px;color:var(--gl)}
+    .hero-stats{
+      display:flex;gap:24px;margin-bottom:32px;flex-wrap:wrap;
+    }
+    .hero-stat{text-align:center}
+    .hero-stat .num{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:var(--gd)}
+    .hero-stat .lbl{font-size:11px;font-weight:600;color:var(--tm);letter-spacing:.5px}
+
+    .delivery-card{
+      background:var(--wh);border:1.5px solid var(--bd);
+      border-radius:var(--r14);padding:22px 24px;box-shadow:var(--sh);
+      margin-bottom:24px;max-width:460px;width:100%;
+    }
+    .delivery-card h3{
+      font-size:15px;font-weight:800;color:var(--gd);
+      margin-bottom:14px;display:flex;align-items:center;gap:7px;
+    }
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    .form-row.triple{grid-template-columns:1fr 1fr 1fr}
+    .fi{
+      padding:9px 12px;border:1.5px solid var(--bd);border-radius:var(--r6);
+      font-size:13px;font-family:inherit;color:var(--td);
+      background:#f8fbf5;outline:none;transition:border .2s;width:100%;min-width:0;
+    }
+    .fi:focus{border-color:var(--gl)}
+    .fi::placeholder{color:#a0b090}
+    select.fi{appearance:none;cursor:pointer}
+    .phone-btn{
+      background:var(--gd);color:#fff;border:none;border-radius:var(--r6);
+      padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer;
+      display:flex;align-items:center;gap:5px;justify-content:center;width:100%;
+    }
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+    .hero-right{
+      flex:0 0 46%;position:relative;z-index:1;overflow:hidden;min-height:400px;
+    }
+    .hero-right img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0 0 0 80px}
+    .hero-right::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to right,#eef5e8 0%,transparent 20%);
+      pointer-events:none;
+    }
+
+    /* ══ SECTION SHELL ════════════════════════════ */
+    .sec{padding:70px 60px}
+    .sec-alt{background:var(--wh)}
+    .sec-green{background:linear-gradient(180deg,#f0f7eb 0%,#e8f5e2 100%)}
+    .sec-dark{background:var(--gd)}
+
+    .sec-title{
+      text-align:center;margin-bottom:48px;
+    }
+    .sec-title .tag{
+      display:inline-block;background:#e8f5e2;color:var(--gd);
+      font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+      padding:5px 14px;border-radius:50px;margin-bottom:12px;
+      border:1px solid var(--bd);
+    }
+    .sec-title h2{
+      font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,34px);
+      font-weight:800;color:var(--gd);line-height:1.2;
+    }
+    .sec-title p{
+      font-size:15px;color:var(--tm);margin-top:10px;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.7;
+    }
+    .sec-title.light h2{color:#fff}
+    .sec-title.light p{color:rgba(255,255,255,.75)}
+    .sec-title.light .tag{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)}
+
+    /* ══ CATEGORIES ═══════════════════════════════ */
+    .cat-grid{
+      display:grid;grid-template-columns:repeat(7,1fr);gap:16px;
+    }
+    .cat-card{
+      background:#f0f7eb;border:1.5px solid var(--bd);
+      border-radius:12px;padding:18px 10px;text-align:center;
+      cursor:pointer;transition:all .22s;
+    }
+    .cat-card:hover{
+      background:var(--gd);border-color:var(--gd);
+      transform:translateY(-4px);box-shadow:0 8px 20px rgba(26,92,42,.2);
+    }
+    .cat-card:hover .cat-label{color:#fff}
+    .cat-img{
+      width:64px;height:64px;border-radius:50%;object-fit:cover;
+      margin:0 auto 10px;display:block;border:2px solid var(--bd);
+    }
+    .cat-label{font-size:12px;font-weight:800;color:var(--td)}
+
+    /* ══ HOW IT WORKS ═════════════════════════════ */
+    .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .step-card{
+      background:var(--wh);border-radius:var(--r20);overflow:hidden;
+      box-shadow:var(--sh);transition:transform .25s;
+    }
+    .step-card:hover{transform:translateY(-6px)}
+    .step-img{width:100%;height:200px;object-fit:cover}
+    .step-body{padding:22px}
+    .step-num{
+      width:34px;height:34px;background:var(--gd);color:#fff;
+      border-radius:50%;font-weight:800;font-size:15px;
+      display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+    }
+    .step-body h3{font-size:16px;font-weight:800;color:var(--gd)}
+    .step-body p{font-size:13px;color:var(--tm);margin-top:6px;line-height:1.6}
+
+    /* ══ HOW WE WORK (4 roles) ════════════════════ */
+    .roles-grid{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:28px;
+    }
+    .role-card{
+      background:var(--wh);border-radius:var(--r20);
+      border:1.5px solid var(--bd);overflow:hidden;
+      box-shadow:var(--sh);transition:transform .25s;
+    }
+    .role-card:hover{transform:translateY(-5px)}
+    .role-header{
+      padding:22px 24px 16px;display:flex;align-items:flex-start;gap:16px;
+    }
+    .role-icon{
+      width:52px;height:52px;border-radius:var(--r10);
+      display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
+    }
+    .role-icon.customer{background:#e8f0ff}
+    .role-icon.vendor{background:#e8f5e2}
+    .role-icon.rider{background:#fff3e0}
+    .role-icon.admin{background:#f3e8ff}
+    .role-info{flex:1}
+    .role-info h3{font-size:18px;font-weight:800;color:var(--td);margin-bottom:4px}
+    .role-info .role-tag{
+      font-size:11px;font-weight:700;padding:3px 10px;border-radius:50px;
+      display:inline-block;letter-spacing:.5px;
+    }
+    .role-tag.customer{background:#e8f0ff;color:#2563eb}
+    .role-tag.vendor{background:#e8f5e2;color:var(--gd)}
+    .role-tag.rider{background:#fff3e0;color:#d97706}
+    .role-tag.admin{background:#f3e8ff;color:#7c3aed}
+    .role-body{padding:0 24px 24px}
+    .role-body p{font-size:13px;color:var(--tm);line-height:1.7;margin-bottom:14px}
+    .role-features{display:flex;flex-direction:column;gap:8px}
+    .role-feat{
+      display:flex;align-items:center;gap:10px;
+      font-size:13px;color:var(--td);font-weight:600;
+    }
+    .role-feat .tick{
+      width:22px;height:22px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:11px;flex-shrink:0;
+    }
+    .tick.c{background:#e8f0ff;color:#2563eb}
+    .tick.v{background:#e8f5e2;color:var(--gd)}
+    .tick.r{background:#fff3e0;color:#d97706}
+    .tick.a{background:#f3e8ff;color:#7c3aed}
+
+    /* ══ PROCESSING OPTIONS ════════════════════════ */
+    .processing-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+    }
+    .proc-card{
+      background:var(--wh);border-radius:var(--r14);
+      border:1.5px solid var(--bd);padding:24px 20px;
+      text-align:center;box-shadow:var(--sh);transition:all .22s;
+      cursor:default;
+    }
+    .proc-card:hover{border-color:var(--gl);transform:translateY(-4px)}
+    .proc-card.free:hover{border-color:var(--gl)}
+    .proc-icon{font-size:36px;margin-bottom:12px;display:block}
+    .proc-card h3{font-size:15px;font-weight:800;color:var(--td);margin-bottom:6px}
+    .proc-card p{font-size:12px;color:var(--tm);line-height:1.5;margin-bottom:14px}
+    .proc-price{
+      display:inline-block;padding:6px 16px;border-radius:50px;
+      font-size:13px;font-weight:800;
+    }
+    .proc-price.free{background:#e8f5e2;color:var(--gd)}
+    .proc-price.paid{background:#fff3e0;color:#d97706}
+
+    /* ══ PAYMENT & ECOSYSTEM ══════════════════════ */
+    .ecosystem-wrap{
+      display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;
+    }
+    .ecosystem-text{}
+    .ecosystem-text h2{
+      font-family:'Playfair Display',serif;font-size:clamp(22px,2.8vw,32px);
+      font-weight:800;color:var(--gd);margin-bottom:16px;line-height:1.2;
+    }
+    .ecosystem-text p{font-size:14px;color:var(--tm);line-height:1.8;margin-bottom:20px}
+    .pay-methods{display:flex;flex-direction:column;gap:12px}
+    .pay-method{
+      display:flex;align-items:center;gap:14px;
+      background:var(--wh);border:1.5px solid var(--bd);
+      border-radius:var(--r10);padding:14px 16px;
+    }
+    .pay-method .pm-icon{font-size:22px;flex-shrink:0}
+    .pay-method h4{font-size:14px;font-weight:800;color:var(--td);margin-bottom:2px}
+    .pay-method p{font-size:12px;color:var(--tm)}
+    .ecosystem-visual{
+      background:var(--wh);border:1.5px solid var(--bd);
+      border-radius:var(--r20);padding:28px;box-shadow:var(--sh);
+    }
+    .eco-flow{display:flex;flex-direction:column;gap:0}
+    .eco-step{
+      display:flex;align-items:flex-start;gap:16px;position:relative;
+      padding-bottom:24px;
+    }
+    .eco-step:last-child{padding-bottom:0}
+    .eco-step::after{
+      content:'';position:absolute;left:18px;top:40px;bottom:0;
+      width:2px;background:var(--bd);
+    }
+    .eco-step:last-child::after{display:none}
+    .eco-dot{
+      width:36px;height:36px;border-radius:50%;flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;font-size:15px;
+      position:relative;z-index:1;
+    }
+    .eco-step h4{font-size:14px;font-weight:800;color:var(--td);margin-bottom:3px}
+    .eco-step p{font-size:12px;color:var(--tm);line-height:1.5}
+
+    /* ══ FRESHLY PROCESSED ════════════════════════ */
+    .freshly-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .freshly-card{
+      background:var(--wh);border-radius:var(--r20);overflow:hidden;
+      box-shadow:var(--sh);display:flex;align-items:center;padding:12px;gap:12px;
+    }
+    .freshly-card img{width:110px;height:90px;object-fit:cover;border-radius:var(--r10);flex-shrink:0}
+    .freshly-arrow{font-size:24px;color:var(--or);flex-shrink:0;font-weight:900}
+    .freshly-label{font-size:13px;font-weight:700;color:var(--td)}
+
+    /* ══ TESTIMONIALS ═════════════════════════════ */
+    .testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .testi-card{
+      background:#f0f7eb;border:1.5px solid var(--bd);
+      border-radius:var(--r14);padding:26px;display:flex;gap:16px;align-items:flex-start;
+    }
+    .testi-avatar{width:60px;height:60px;border-radius:50%;object-fit:cover;border:3px solid var(--gl);flex-shrink:0}
+    .testi-quote{font-size:14px;color:var(--tm);font-style:italic;line-height:1.7;margin-bottom:8px}
+    .testi-name{font-size:13px;font-weight:800;color:var(--gd)}
+
+    /* ══ APP DOWNLOAD BANNER ═══════════════════════ */
+    .app-banner{
+      background:var(--gd);padding:52px 60px;
+      display:flex;align-items:center;gap:48px;
+    }
+    .app-text{flex:1}
+    .app-text h2{
+      font-family:'Playfair Display',serif;font-size:clamp(22px,2.8vw,34px);
+      color:#fff;font-weight:800;margin-bottom:10px;
+    }
+    .app-text p{font-size:14px;color:rgba(255,255,255,.75);max-width:420px;line-height:1.7}
+    .app-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+    .store-btn{
+      background:rgba(255,255,255,.12);color:#fff;border-radius:var(--r10);
+      padding:12px 22px;display:flex;align-items:center;gap:12px;
+      text-decoration:none;border:1.5px solid rgba(255,255,255,.25);
+      transition:all .2s;
+    }
+    .store-btn:hover{background:rgba(255,255,255,.22)}
+    .store-btn .si{font-size:24px}
+    .store-btn div span:first-child{display:block;font-size:10px;color:rgba(255,255,255,.6)}
+    .store-btn div span:last-child{display:block;font-size:15px;font-weight:800}
+    .app-visual{
+      flex-shrink:0;width:220px;height:220px;
+      background:rgba(255,255,255,.1);border-radius:var(--r20);
+      display:flex;align-items:center;justify-content:center;font-size:80px;
+    }
+
+    /* ══ CONTACT / FOOTER ═════════════════════════ */
+    .contact-section{
+      background:var(--td);color:#c8d8c0;
+      padding:52px 60px;
+    }
+    .contact-grid{
+      display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:40px;
+    }
+    .contact-col h4{
+      font-size:14px;font-weight:800;color:#e0f0d8;margin-bottom:16px;
+      text-transform:uppercase;letter-spacing:1px;
+    }
+    .contact-col p,.contact-col a{
+      font-size:13px;color:#a0b890;line-height:1.8;text-decoration:none;display:block;
+    }
+    .contact-col a:hover{color:var(--gl)}
+    .contact-bottom{
+      border-top:1px solid rgba(255,255,255,.1);padding-top:24px;
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    }
+    .contact-bottom p{font-size:12px;color:#6a8060}
+    .foot-links{display:flex;gap:20px;flex-wrap:wrap}
+    .foot-links a{color:#6a8060;font-size:12px;text-decoration:none;transition:color .2s}
+    .foot-links a:hover{color:var(--gl)}
+
+    .whatsapp-fab{
+      position:fixed;bottom:28px;right:28px;z-index:999;
+      width:58px;height:58px;background:#25d366;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;font-size:28px;
+      box-shadow:0 6px 20px rgba(0,0,0,.22);cursor:pointer;text-decoration:none;
+      transition:transform .2s;
+    }
+    .whatsapp-fab:hover{transform:scale(1.1)}
+
+    /* ══ ANIMATIONS ═══════════════════════════════ */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    .hero-left h1{animation:fadeUp .7s ease both}
+    .hero-sub{animation:fadeUp .7s .12s ease both}
+    .delivery-card{animation:fadeUp .7s .22s ease both}
+    .hero-actions{animation:fadeUp .7s .32s ease both}
+    .hero-right img{animation:fadeUp .9s .1s ease both}
+
+    /* ══ RESPONSIVE ═══════════════════════════════ */
+    @media(max-width:1100px){
+      nav{padding:0 28px}
+      .hero-left{padding:40px 32px 40px 40px}
+      .sec{padding:56px 40px}
+      .app-banner{padding:48px 40px;gap:32px}
+      .contact-section{padding:48px 40px}
+      .cat-grid{grid-template-columns:repeat(4,1fr)}
+      .processing-grid{grid-template-columns:repeat(2,1fr)}
+      .roles-grid{grid-template-columns:1fr}
+    }
+
+    @media(max-width:900px){
+      .ecosystem-wrap{grid-template-columns:1fr}
+      .app-banner{flex-direction:column;text-align:center}
+      .app-banner p{margin:0 auto}
+      .app-btns{justify-content:center}
+      .app-visual{width:160px;height:160px;font-size:60px}
+      .contact-grid{grid-template-columns:1fr 1fr}
+    }
+
+    @media(max-width:768px){
+      .nav-links,.nav-btns{display:none}
+      .hamburger{display:flex}
+      .mobile-menu{display:flex}
+      nav{padding:0 20px}
+
+      .hero{flex-direction:column;min-height:auto}
+      .hero-left{padding:32px 20px 28px;order:2}
+      .hero-right{flex:none;width:100%;min-height:220px;order:1}
+      .hero-right img{border-radius:0}
+      .hero-right::after{background:linear-gradient(to bottom,transparent 70%,#e8f5e2 100%)}
+      .delivery-card{max-width:100%}
+      .form-row.triple{grid-template-columns:1fr 1fr}
+      .form-row.triple .phone-btn{grid-column:1/-1}
+      .hero-actions{flex-direction:column}
+      .hero-actions .btn{justify-content:center}
+
+      .sec{padding:44px 20px}
+      .app-banner{padding:40px 20px}
+      .contact-section{padding:40px 20px}
+
+      .cat-grid{grid-template-columns:repeat(3,1fr);gap:12px}
+      .cat-img{width:52px;height:52px}
+
+      .steps-grid{grid-template-columns:1fr;gap:20px}
+      .freshly-grid{grid-template-columns:1fr}
+      .testi-grid{grid-template-columns:1fr}
+      .processing-grid{grid-template-columns:1fr 1fr}
+
+      .contact-grid{grid-template-columns:1fr}
+      .contact-grid .contact-col:nth-child(2){display:none}
+      .contact-bottom{flex-direction:column;align-items:flex-start}
+    }
+
+    @media(max-width:480px){
+      .hero-left h1{font-size:26px}
+      .hero-stats{gap:16px}
+      .cat-grid{grid-template-columns:repeat(2,1fr)}
+      .processing-grid{grid-template-columns:1fr}
+      .roles-grid{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      .form-row.triple{grid-template-columns:1fr}
+      .testi-card{flex-direction:column}
+      .freshly-card{flex-wrap:wrap;justify-content:center;text-align:center}
+    }
+
+    @media(max-width:360px){
+      nav{padding:0 14px}
+      .hero-left{padding:26px 14px}
+      .sec{padding:36px 14px}
+      .app-banner{padding:32px 14px}
+      .contact-section{padding:36px 14px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════ -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon"><img src="images/mosael_logo.png" alt="Moseal"/></div>
+    <div class="logo-text">
+      <span class="ln">MOSEAL</span>
+      <span class="ls">AGRO LIMITED</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#ecosystem">Ecosystem</a></li>
+    <li><a href="#processing">Processing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-btns">
+    <a href="#" class="btn btn-green">Order Now</a>
+    <a href="#" class="btn btn-orange">Join as Rider</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="mobile-menu" id="mobile-menu">
+  <ul>
+    <li><a href="#" class="active" onclick="closeMobile()">Home</a></li>
+    <li><a href="#how" onclick="closeMobile()">How It Works</a></li>
+    <li><a href="#ecosystem" onclick="closeMobile()">Ecosystem</a></li>
+    <li><a href="#processing" onclick="closeMobile()">Processing</a></li>
+    <li><a href="#contact" onclick="closeMobile()">Contact</a></li>
+  </ul>
+  <div class="mob-btns">
+    <a href="#" class="btn btn-green" onclick="closeMobile()">Order Now</a>
+    <a href="#" class="btn btn-orange" onclick="closeMobile()">Join as Rider</a>
+    <a href="#" class="btn btn-outline-orange" onclick="closeMobile()">Become a Vendor</a>
+  </div>
+</div>
+
+<!-- ══ HERO ══════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">🌱 Nigeria's Fresh Food Hub</div>
+    <h1>Fresh Food, Processed<br/>Your Way — Delivered Fast</h1>
+    <p class="hero-sub">
+      Order <span class="dot">•</span> Process <span class="dot">•</span> Delivered to Your Doorstep.
+      From whole vegetables to blended pepper — we handle the prep, so you don't have to.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">4</div><div class="lbl">User Roles</div></div>
+      <div class="hero-stat"><div class="num">5</div><div class="lbl">Processing Options</div></div>
+      <div class="hero-stat"><div class="num">₦0</div><div class="lbl">Hidden Fees</div></div>
+      <div class="hero-stat"><div class="num">24/7</div><div class="lbl">Support</div></div>
+    </div>
+
+    <div class="delivery-card">
+      <h3>📍 Delivery Location</h3>
+      <div class="form-row">
+        <input class="fi" type="text" placeholder="Full Name"/>
+        <input class="fi" type="tel" placeholder="Phone Number"/>
+      </div>
+      <div class="form-row">
+        <input class="fi" type="text" placeholder="Street Address"/>
+        <select class="fi"><option>City</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select>
+      </div>
+      <div class="form-row triple">
+        <select class="fi"><option>State ▾</option><option>Lagos</option><option>FCT</option><option>Rivers</option></select>
+        <select class="fi"><option>Zip Code ▾</option><option>100001</option><option>900001</option></select>
+        <button class="phone-btn">📞 +234 901 288 9078</button>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#" class="btn btn-green btn-lg">🛒 Order Now</a>
+      <a href="#" class="btn btn-outline-orange">Become a Vendor</a>
+      <a href="#" class="btn btn-outline-orange">Become a Rider</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="images/ChatGPT Image Mar 5, 2026, 03_36_48 PM.png" alt="Freshly processed food"/>
+  </div>
+</div>
+
+<!-- ══ SHOP BY CATEGORY ══════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="sec-title">
+    <div class="tag">🛒 Browse</div>
+    <h2>Shop by Category</h2>
+    <p>Fresh, locally sourced produce across every food group — ready to order in seconds.</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <img class="cat-img" src="images/ChatGPT Image Mar 5, 2026, 03_26_23 PM.png" alt="Vegetables"/>
+      <div class="cat-label">Vegetables</div>
+    </div>
+    <div class="cat-card">
+      <img class="cat-img" src="images/poultry-hero-new.jpg" alt="Poultry"/>
+      <div class="cat-label">Poultry</div>
+    </div>
+    <div class="cat-card">
+      <img class="cat-img" src="images/fish-eggs-meat-and-other-food-items-photo.jpeg" alt="Meat & Fish"/>
+      <div class="cat-label">Meat &amp; Fish</div>
+    </div>
+    <div class="cat-card">
+      <img class="cat-img" src="images/pepper.jpg" alt="Spices"/>
+      <div class="cat-label">Spices</div>
+    </div>
+    <div class="cat-card">
+      <img class="cat-img" src="images/OIP.jpg" alt="Grains"/>
+      <div class="cat-label">Grains</div>
+    </div>
+    <div class="cat-card">
+      <img class="cat-img" src="images/handful-of-freshly-picked-tubers.jpg" alt="Tubers"/>
+      <div class="cat-label">Tubers</div>
+    </div>
+    <div class="cat-card">
+      <img class="cat-img" src="images/8-types-of-cooking-oils-and-when-to-use-them.png" alt="Cooking Oil"/>
+      <div class="cat-label">Cooking Oil</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══════════════════════════════════ -->
+<section class="sec sec-green" id="how">
+  <div class="sec-title">
+    <div class="tag">🔄 Process</div>
+    <h2>How It Works</h2>
+    <p>Three simple steps from your cart to your kitchen — fresh, fast, and your way.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <img class="step-img" src="images/pepper.jpg" alt="Choose Products"/>
+      <div class="step-body">
+        <div class="step-num">1</div>
+        <h3>Choose Your Products</h3>
+        <p>Browse our fresh categories — vegetables, spices, meat, and more. Pick exactly what you need, in the exact quantity you want.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <img class="step-img" src="images/imff.jpg" alt="Select Processing"/>
+      <div class="step-body">
+        <div class="step-num">2</div>
+        <h3>Select Your Processing</h3>
+        <p>Choose how you want your food prepared — raw, blended smooth, blended rough, sliced, or peeled. Our vendors handle the labour.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <img class="step-img" src="images/cp.jpg" alt="Get Delivered"/>
+      <div class="step-body">
+        <div class="step-num">3</div>
+        <h3>Get It Delivered Fast</h3>
+        <p>Our verified riders bring your order straight to your doorstep — fresh, hygienic, and right on time. Track every step in the app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FRESHLY PROCESSED ══════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="sec-title">
+    <div class="tag">✂️ Processing</div>
+    <h2>Freshly Processed, Just for You</h2>
+    <p>We transform whole produce into ready-to-cook ingredients — saving you time and kitchen mess.</p>
+  </div>
+  <div class="freshly-grid">
+    <div class="freshly-card">
+      <img src="images/pepper.jpg" alt="Whole Peppers"/>
+      <div class="freshly-arrow">→</div>
+      <img src="images/imff.jpg" alt="Blended Pepper"/>
+      <div style="padding:0 10px">
+        <div class="freshly-label">Whole Peppers → Blended Pepper</div>
+        <div style="font-size:11px;color:var(--tm);margin-top:4px">Smooth or rough blend — your choice</div>
+      </div>
+    </div>
+    <div class="freshly-card">
+      <img src="images/cp.jpg" alt="Whole Vegetables"/>
+      <div class="freshly-arrow">→</div>
+      <img src="images/sus.jpg" alt="Chopped Veggies"/>
+      <div style="padding:0 10px">
+        <div class="freshly-label">Whole Vegetables → Chopped Veggies</div>
+        <div style="font-size:11px;color:var(--tm);margin-top:4px">Sliced or peeled to your specification</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESSING OPTIONS ════════════════════════════ -->
+<section class="sec sec-green" id="processing">
+  <div class="sec-title">
+    <div class="tag">⚙️ Options</div>
+    <h2>Choose How Your Food Is Prepared</h2>
+    <p>Every item can be processed to your exact preference. Here's what we offer and the transparent fees.</p>
+  </div>
+  <div class="processing-grid">
+    <div class="proc-card">
+      <span class="proc-icon">🥦</span>
+      <h3>Raw / Whole</h3>
+      <p>Receive your produce exactly as it is — unprocessed, whole, and fresh from the vendor.</p>
+      <span class="proc-price free">FREE</span>
+    </div>
+    <div class="proc-card">
+      <span class="proc-icon">🌀</span>
+      <h3>Blended Smooth</h3>
+      <p>Perfectly smooth blends for stews, soups, and sauces — no lumps, pure flavour.</p>
+      <span class="proc-price paid">+ ₦500 / order</span>
+    </div>
+    <div class="proc-card">
+      <span class="proc-icon">🫙</span>
+      <h3>Blended Rough</h3>
+      <p>Coarser blend with texture — ideal for traditional Nigerian stews and pepper soups.</p>
+      <span class="proc-price paid">+ ₦400 / order</span>
+    </div>
+    <div class="proc-card">
+      <span class="proc-icon">🔪</span>
+      <h3>Sliced</h3>
+      <p>Uniform slicing for vegetables, meat, and tubers — saves 30+ minutes of kitchen prep.</p>
+      <span class="proc-price paid">+ ₦300 / order</span>
+    </div>
+    <div class="proc-card">
+      <span class="proc-icon">🫛</span>
+      <h3>Peeled</h3>
+      <p>Clean, peeled produce ready to cook straight out of the pack — no mess, no fuss.</p>
+      <span class="proc-price paid">+ ₦200 / order</span>
+    </div>
+    <div class="proc-card" style="background:linear-gradient(135deg,#e8f5e2,#f0faf2);border-color:var(--gl)">
+      <span class="proc-icon">📦</span>
+      <h3>Custom Pack</h3>
+      <p>Specify exact quantities, combinations, and packaging preferences for bulk or business orders.</p>
+      <span class="proc-price free">Contact Us</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW OUR ECOSYSTEM WORKS (4 ROLES) ════════════ -->
+<section class="sec sec-alt" id="ecosystem">
+  <div class="sec-title">
+    <div class="tag">🏗️ Ecosystem</div>
+    <h2>Four Roles, One Seamless Platform</h2>
+    <p>Moseal Agro connects customers, vendors, riders, and admins on a single app — powered by Firebase and Paystack.</p>
+  </div>
+  <div class="roles-grid">
+
+    <!-- CUSTOMER -->
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-icon customer">🛍️</div>
+        <div class="role-info">
+          <h3>Customers</h3>
+          <span class="role-tag customer">Buyer</span>
+        </div>
+      </div>
+      <div class="role-body">
+        <p>Customers browse vendors, pick fresh produce, select processing preferences, and pay seamlessly via card or their Moseal wallet. Every order is tracked in real time from vendor to doorstep.</p>
+        <div class="role-features">
+          <div class="role-feat"><span class="tick c">✓</span> Browse products by category</div>
+          <div class="role-feat"><span class="tick c">✓</span> Add processing instructions per item</div>
+          <div class="role-feat"><span class="tick c">✓</span> Pay via Paystack card or wallet</div>
+          <div class="role-feat"><span class="tick c">✓</span> Real-time order tracking</div>
+          <div class="role-feat"><span class="tick c">✓</span> Save multiple delivery addresses</div>
+          <div class="role-feat"><span class="tick c">✓</span> Wallet top-up via bank transfer</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VENDOR -->
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-icon vendor">🏪</div>
+        <div class="role-info">
+          <h3>Vendors</h3>
+          <span class="role-tag vendor">Seller</span>
+        </div>
+      </div>
+      <div class="role-body">
+        <p>Vendors are local farmers, market traders, and food producers who list products on the platform. They receive order alerts, prepare and process items to spec, then hand off to riders for delivery.</p>
+        <div class="role-features">
+          <div class="role-feat"><span class="tick v">✓</span> Manage product catalogue</div>
+          <div class="role-feat"><span class="tick v">✓</span> Receive & accept orders in real time</div>
+          <div class="role-feat"><span class="tick v">✓</span> Process orders (blend, slice, pack)</div>
+          <div class="role-feat"><span class="tick v">✓</span> Track earnings & commission tiers</div>
+          <div class="role-feat"><span class="tick v">✓</span> View sales reports & analytics</div>
+          <div class="role-feat"><span class="tick v">✓</span> Receive payouts to wallet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIDER -->
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-icon rider">🏍️</div>
+        <div class="role-info">
+          <h3>Riders</h3>
+          <span class="role-tag rider">Delivery</span>
+        </div>
+      </div>
+      <div class="role-body">
+        <p>Riders pick up processed orders from vendors and deliver them to customers. The app shows available jobs nearby, lets riders accept deliveries, and tracks every trip with earnings calculated automatically.</p>
+        <div class="role-features">
+          <div class="role-feat"><span class="tick r">✓</span> Browse & accept nearby delivery jobs</div>
+          <div class="role-feat"><span class="tick r">✓</span> Pick up from vendor, deliver to customer</div>
+          <div class="role-feat"><span class="tick r">✓</span> Real-time delivery status updates</div>
+          <div class="role-feat"><span class="tick r">✓</span> Earnings dashboard & history</div>
+          <div class="role-feat"><span class="tick r">✓</span> Delivery fee credited to wallet</div>
+          <div class="role-feat"><span class="tick r">✓</span> In-app dispute resolution</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-icon admin">🛡️</div>
+        <div class="role-info">
+          <h3>Admin</h3>
+          <span class="role-tag admin">Platform</span>
+        </div>
+      </div>
+      <div class="role-body">
+        <p>Moseal's admin team manages the entire platform — approving vendors, monitoring orders, adjusting processing fees, managing payouts, and ensuring platform integrity through fraud detection and dispute resolution.</p>
+        <div class="role-features">
+          <div class="role-feat"><span class="tick a">✓</span> Approve vendor & product listings</div>
+          <div class="role-feat"><span class="tick a">✓</span> Set commission tiers & processing fees</div>
+          <div class="role-feat"><span class="tick a">✓</span> Monitor all orders across platform</div>
+          <div class="role-feat"><span class="tick a">✓</span> Manage payouts & wallet audits</div>
+          <div class="role-feat"><span class="tick a">✓</span> Fraud detection & dispute resolution</div>
+          <div class="role-feat"><span class="tick a">✓</span> Platform-wide analytics & reports</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PAYMENT & ORDER FLOW ══════════════════════════ -->
+<section class="sec sec-green">
+  <div class="sec-title">
+    <div class="tag">💳 Payments</div>
+    <h2>Secure Payments & Transparent Fees</h2>
+    <p>Multiple payment options with instant confirmation and a built-in wallet for every user.</p>
+  </div>
+  <div class="ecosystem-wrap">
+    <div class="ecosystem-text">
+      <h2>Pay the Way You Want</h2>
+      <p>We use Paystack — Nigeria's leading payment gateway — to securely process card payments. Alternatively, fund your Moseal Wallet via bank transfer and use it for instant one-tap checkout.</p>
+      <p>Every transaction is logged, audited, and transparent. No hidden charges. Processing and delivery fees are always shown before you confirm.</p>
+      <div class="pay-methods">
+        <div class="pay-method">
+          <span class="pm-icon">💳</span>
+          <div>
+            <h4>Card Payment (Paystack)</h4>
+            <p>Debit or credit card — secured by Paystack's 3DS infrastructure</p>
+          </div>
+        </div>
+        <div class="pay-method">
+          <span class="pm-icon">👛</span>
+          <div>
+            <h4>Moseal Wallet</h4>
+            <p>Top up via bank transfer to Access Bank — instant one-tap checkout</p>
+          </div>
+        </div>
+        <div class="pay-method">
+          <span class="pm-icon">🏦</span>
+          <div>
+            <h4>Bank Transfer</h4>
+            <p>Transfer to Moseal Agro-Hub Ltd • Access Bank • 0123456789</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ecosystem-visual">
+      <h3 style="font-size:16px;font-weight:800;color:var(--gd);margin-bottom:22px">📦 Order Journey</h3>
+      <div class="eco-flow">
+        <div class="eco-step">
+          <div class="eco-dot" style="background:#e8f0ff;color:#2563eb">🛒</div>
+          <div>
+            <h4>Customer Places Order</h4>
+            <p>Selects items, chooses processing, enters delivery address, pays via card or wallet.</p>
+          </div>
+        </div>
+        <div class="eco-step">
+          <div class="eco-dot" style="background:#e8f5e2;color:var(--gd)">🏪</div>
+          <div>
+            <h4>Vendor Receives & Prepares</h4>
+            <p>Vendor accepts the order, prepares and processes items to spec (blend, slice, peel).</p>
+          </div>
+        </div>
+        <div class="eco-step">
+          <div class="eco-dot" style="background:#fff3e0;color:#d97706">🏍️</div>
+          <div>
+            <h4>Rider Picks Up & Delivers</h4>
+            <p>A nearby rider accepts the job, collects from the vendor, and heads to the customer.</p>
+          </div>
+        </div>
+        <div class="eco-step">
+          <div class="eco-dot" style="background:#e8f5e2;color:var(--gl)">✅</div>
+          <div>
+            <h4>Delivered & Earnings Credited</h4>
+            <p>Customer confirms receipt. Vendor and rider earnings are credited to their wallets instantly.</p>
+          </div>
+        </div>
+        <div class="eco-step">
+          <div class="eco-dot" style="background:#f3e8ff;color:#7c3aed">🛡️</div>
+          <div>
+            <h4>Admin Oversees & Audits</h4>
+            <p>The admin team monitors every transaction, handles disputes, and manages payouts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══════════════════════════════════ -->
+<section class="sec sec-alt">
+  <div class="sec-title">
+    <div class="tag">⭐ Reviews</div>
+    <h2>What Our Customers Say</h2>
+    <p>Real people, real orders — fresh food delivered the Moseal way.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <img class="testi-avatar" src="images/ai.jpg" alt="Aisha D."/>
+      <div>
+        <p class="testi-quote">"Super convenient! The blending service is a lifesaver. I no longer spend hours in the kitchen before cooking. The pepper comes out perfectly smooth every time."</p>
+        <div class="testi-name">– Aisha D., Lagos</div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <img class="testi-avatar" src="images/cp.jpg" alt="Kofi B."/>
+      <div>
+        <p class="testi-quote">"Fast delivery and fresh products. Highly recommended. Moseal Agro has made grocery shopping effortless. The wallet feature makes checkout so quick!"</p>
+        <div class="testi-name">– Kofi B., Abuja</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ APP DOWNLOAD BANNER ═══════════════════════════ -->
+<div class="app-banner">
+  <div class="app-text">
+    <h2>📱 Download the Moseal App</h2>
+    <p>Available on iOS and Android. Order fresh produce, track deliveries in real time, manage your wallet, and get the full Moseal experience — all in one app.</p>
+    <div class="app-btns">
+      <a href="#" class="store-btn">
+        <span class="si"></span>
+        <div><span>Download on the</span><span>App Store</span></div>
+      </a>
+      <a href="#" class="store-btn">
+        <span class="si"></span>
+        <div><span>Get it on</span><span>Google Play</span></div>
+      </a>
+    </div>
+  </div>
+  <div class="app-visual">📱</div>
+</div>
+
+<!-- ══ CONTACT / FOOTER ══════════════════════════════ -->
+<div class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-col">
+      <h4>Moseal Agro Limited</h4>
+      <p>Nigeria's fresh food processing and delivery platform. We connect local vendors, customers, and riders through smart technology.</p>
+      <p style="margin-top:14px">📞 <a href="tel:+2349012889078">+234 901 288 9078</a></p>
+      <p>💬 <a href="https://wa.me/2349012889078">WhatsApp Us</a></p>
+    </div>
+    <div class="contact-col">
+      <h4>Quick Links</h4>
+      <a href="#">About Us</a>
+      <a href="#">How It Works</a>
+      <a href="#">Become a Vendor</a>
+      <a href="#">Become a Rider</a>
+      <a href="#">F.A.Q.</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="contact-col">
+      <h4>Our Platform</h4>
+      <a href="#">Customer App</a>
+      <a href="#">Vendor Dashboard</a>
+      <a href="#">Rider App</a>
+      <a href="#">Processing Options</a>
+      <a href="#">Payment Methods</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="contact-bottom">
+    <p>© 2026 Moseal Agro Limited. All rights reserved.</p>
+    <div class="foot-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">F.A.Q.</a>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp FAB -->
+<a class="whatsapp-fab" href="https://wa.me/2349012889078" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  /* ── Hamburger ── */
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  window.addEventListener('resize', () => { if (window.innerWidth > 768) closeMobile(); });
+
+  /* ── Smooth scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  /* ── Scroll-reveal ── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.style.opacity = '1';
+        en.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.role-card,.proc-card,.step-card,.freshly-card,.testi-card,.eco-step,.pay-method').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity .55s ease, transform .55s ease';
+    io.observe(el);
+  });
+</script>
+
+</body>
+</html>
